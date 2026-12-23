@@ -37,10 +37,12 @@ xcodebuild -scheme SpatialRig -destination 'generic/platform=visionOS' CODE_SIGN
 /usr/bin/python3 scripts/verify-kg.py
 ```
 
-[CI](.github/workflows/ci.yml) runs the Studio matrix on main pushes and
-same-repository PRs using `self-hosted, macOS, mac-studio`. macOS runs SwiftPM.
-iOS and visionOS compile the library. Confirm an actual run on Studio or CI before
-claiming CI success. Report unavailable toolchains and skipped checks explicitly.
+[CI](.github/workflows/ci.yml) runs one hosted `xcode-27` job on main pushes
+and PRs. It verifies the graph, builds and tests on macOS and compiles for
+iOS and visionOS. Skipped XCTest cases fail the job. The optional Studio matrix
+requires `ENABLE_STUDIO_CI=true`, a protected `mac-studio` environment and
+a matching runner. Never run fork or Dependabot PR code there.
+Report hosted and Studio outcomes separately.
 
 ## Mandatory rules
 

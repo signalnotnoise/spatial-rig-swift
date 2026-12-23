@@ -14,8 +14,8 @@ grasp detection or background playback. Asset strings never trigger work.
 
 - **M0 · repository setup, in review.** The existing library and six deterministic
   XCTest cases are implemented. Exit requires the verified graph, reviewed PR,
-  passing Studio SwiftPM tests and both generic destination builds. Local evidence
-  alone leaves the Studio gate open.
+  passing hosted SwiftPM tests and both generic destination builds.
+  A disabled Studio lane does not block M0.
 - **First public release · unscheduled.** Review visibility, API and fixture
   compatibility before tagging. No feature expansion has been approved.
 
@@ -26,6 +26,8 @@ grasp detection or background playback. Asset strings never trigger work.
   Tools 6.4 provides the platform constants. Retain the existing Swift 6 semantics.
 - **D3** Keep the Apple simd library and its tests. No dependencies, executable,
   Xcode project or separate feature target are needed.
-- **D4** Use Studio for the shared SDK generation. Restrict the runner to trusted
-  repository events and isolate each matrix leg.
+- **D4 · revised** Follow HybridMetal's two-lane setup. The original Studio-only
+  jobs queued with no registered runner. Use hosted `xcode-27` for the package
+  baseline and reserve the isolated Studio matrix for explicit opt-in after
+  runner registration and environment protection.
 - **D5 · open** Reconsider visibility at the first public release.

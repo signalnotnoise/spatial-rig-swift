@@ -9,7 +9,7 @@
     "swift_tools_version": "6.4",
     "generated_at": "2026-12-23",
     "notes": [
-      "M0 preserves the existing library and tests and introduces the Studio matrix.",
+      "M0 preserves the library and tests. Hosted Xcode 27 checks run by default, with an optional Studio matrix.",
       "The 27 baseline uses Swift 6 mode, preserving the original concurrency settings."
     ]
   },
@@ -69,6 +69,7 @@
       ],
       "modules": [
         ".agents/skills/swift-docs-setup/SKILL.md",
+        ".github/scripts/check-platform.sh",
         ".github/workflows/ci.yml",
         ".gitignore",
         "AGENTS.md",
@@ -86,7 +87,7 @@
         "docs/wiki/04-Build-and-CI.md",
         "scripts/verify-kg.py"
       ],
-      "milestone": "M0 setup in review, Studio verification required",
+      "milestone": "M0 setup in review, hosted CI required and Studio opt-in",
       "smokeTest": "/usr/bin/python3 scripts/verify-kg.py"
     }
   ]

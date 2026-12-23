@@ -16,8 +16,11 @@ for file and symbol lookups.
 ```text
 .agents/skills/swift-docs-setup/
   SKILL.md                    Portable Swift Docs Setup instructions
-.github/workflows/
-  ci.yml                      Studio matrix and cleanup
+.github/
+  scripts/
+    check-platform.sh         Shared graph, test and destination checks
+  workflows/
+    ci.yml                    Hosted job and optional Studio matrix
 .gitignore                    Local build and IDE exclusions
 AGENTS.md                     Repository router
 CLAUDE.md                     Pointer to the router

@@ -5,17 +5,33 @@ Use an Xcode toolchain matching [Package.swift](../../Package.swift). Run the
 Stage new paths before running `/usr/bin/python3 scripts/verify-kg.py`.
 The checker compares the index to graph ownership and checks both edge directions.
 
-[CI](../../.github/workflows/ci.yml) accepts main pushes and same-repo PRs.
-Fork jobs skip before checkout. Each read-only Studio job needs all three labels
-`self-hosted`, `macOS`, `mac-studio`. If queued, check repository runner
-registration, labels and availability. Each ref cancels only its own superseded
-platform job. Each checkout and build lives under
-`.spatial-rig-ci/<run>-<attempt>-<platform>/` with best-effort cleanup on exit.
+## Default hosted lane
+
+[CI](../../.github/workflows/ci.yml) runs on main pushes and pull requests.
+The hosted `xcode-27` job checks out with read-only contents permission, prints
+the toolchain, then runs [the same script](../../.github/scripts/check-platform.sh)
+for macOS, iOS and visionOS in order. macOS verifies graph ownership before
+the SwiftPM build and rejects skipped XCTest cases. Each destination has a
+separate build directory. A new push supersedes the hosted job for that ref.
+
+## Optional Studio lane
+
+Before setting the repository variable `ENABLE_STUDIO_CI=true`, register
+a runner with labels `self-hosted`, `macOS`, `mac-studio` and protect the
+`mac-studio` GitHub environment with approval and branch policies. Leave the
+variable unset when these prerequisites are unavailable. Hosted CI still runs.
+
+Studio accepts main pushes and same-repository PRs excluding Dependabot.
+Each platform has independent per-ref cancellation. The checkout, caches and
+builds live under `.spatial-rig-ci/<run>-<attempt>-<platform>/` with best-effort
+cleanup on exit. A skipped Studio job gives no Studio test evidence.
+
+## Coverage
 
 macOS prints the toolchain, builds and runs six XCTest cases. They cover the
 arm swing and release, turret recoil, invalid graphs and atomic edits, scaled
 pivots and axis order, playback validation and handoffs across seeks.
-The other two jobs compile SpatialRig for generic iOS and visionOS destinations.
+The other two platforms compile SpatialRig for generic iOS and visionOS destinations.
 They do not execute tests on those platforms. Rendering, host asset alignment
 and frame scheduling require a separate host app on a simulator or device.
 There is no live model or service check.

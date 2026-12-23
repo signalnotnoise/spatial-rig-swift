@@ -8,8 +8,38 @@ permissions:
   contents: read
 
 jobs:
+  hosted:
+    name: hosted (macOS, iOS, visionOS)
+    runs-on: xcode-27
+    timeout-minutes: 45
+    concurrency:
+      group: spatial-rig-hosted-${{ github.ref }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+      - name: Verify graph, build and test on macOS
+        run: bash .github/scripts/check-platform.sh macOS
+      - name: Build SpatialRig for iOS
+        run: bash .github/scripts/check-platform.sh iOS
+      - name: Build SpatialRig for visionOS
+        run: bash .github/scripts/check-platform.sh visionOS
+
   studio:
-    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    name: self-hosted (${{ matrix.platform }})
+    environment: mac-studio
+    if: >-
+      vars.ENABLE_STUDIO_CI == 'true' &&
+      (github.event_name == 'push' ||
+       (github.event_name == 'pull_request' &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        github.event.pull_request.user.login != 'dependabot[bot]' &&
+        github.actor != 'dependabot[bot]'))
     runs-on: [self-hosted, macOS, mac-studio]
     timeout-minutes: 45
     strategy:
@@ -38,20 +68,10 @@ jobs:
           path: .spatial-rig-ci/${{ env.SCOPE }}/repo
           persist-credentials: false
       - run: swift --version
-      - name: Build and test on macOS
-        if: matrix.platform == 'macOS'
+      - name: Check SpatialRig
         run: |
           cd "$SCRATCH/repo"
-          flags=(--scratch-path "$SCRATCH/build" --cache-path "$SCRATCH/cache" --config-path "$SCRATCH/config" --security-path "$SCRATCH/security")
-          swift build "${flags[@]}"
-          swift test "${flags[@]}"
-      - name: Build library for generic destination
-        if: matrix.platform != 'macOS'
-        run: |
-          cd "$SCRATCH/repo"
-          xcodebuild -scheme SpatialRig -destination "generic/platform=$PLATFORM" \
-            -derivedDataPath "$SCRATCH/derived" -clonedSourcePackagesDirPath "$SCRATCH/packages" \
-            -packageCachePath "$SCRATCH/cache" CODE_SIGNING_ALLOWED=NO build
+          bash .github/scripts/check-platform.sh "$PLATFORM"
       - name: Remove this job's workspace
         if: always()
         continue-on-error: true

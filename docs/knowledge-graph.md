@@ -30,4 +30,5 @@ flowchart LR
 
 - **spatial-rig** groups the existing math, scene and player APIs by primary type.
 - **tests** preserves the six XCTest cases and three bundled fixtures.
-- **docs** adds the Studio matrix, agent skill, router, plan, standards, wiki and graph verifier.
+- **docs** adds [shared platform checks](../.github/scripts/check-platform.sh)
+  for hosted Xcode 27 and opt-in Studio CI alongside the router, wiki and graph verifier.
