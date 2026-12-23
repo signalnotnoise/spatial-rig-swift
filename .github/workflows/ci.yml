@@ -1,0 +1,61 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  studio:
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, macOS, mac-studio]
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [macOS, iOS, visionOS]
+    concurrency:
+      group: spatial-rig-${{ github.ref }}-${{ matrix.platform }}
+      cancel-in-progress: true
+    env:
+      SCOPE: ${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.platform }}
+      PLATFORM: ${{ matrix.platform }}
+    steps:
+      - name: Reserve isolated workspace
+        run: |
+          test ! -L .spatial-rig-ci
+          mkdir -p .spatial-rig-ci
+          scratch="$GITHUB_WORKSPACE/.spatial-rig-ci/$SCOPE"
+          mkdir "$scratch"
+          echo "SCRATCH=$scratch" >> "$GITHUB_ENV"
+          mkdir "$scratch/tmp"
+          echo "TMPDIR=$scratch/tmp" >> "$GITHUB_ENV"
+          echo "CLANG_MODULE_CACHE_PATH=$scratch/modules" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        with:
+          path: .spatial-rig-ci/${{ env.SCOPE }}/repo
+          persist-credentials: false
+      - run: swift --version
+      - name: Build and test on macOS
+        if: matrix.platform == 'macOS'
+        run: |
+          cd "$SCRATCH/repo"
+          flags=(--scratch-path "$SCRATCH/build" --cache-path "$SCRATCH/cache" --config-path "$SCRATCH/config" --security-path "$SCRATCH/security")
+          swift build "${flags[@]}"
+          swift test "${flags[@]}"
+      - name: Build library for generic destination
+        if: matrix.platform != 'macOS'
+        run: |
+          cd "$SCRATCH/repo"
+          xcodebuild -scheme SpatialRig -destination "generic/platform=$PLATFORM" \
+            -derivedDataPath "$SCRATCH/derived" -clonedSourcePackagesDirPath "$SCRATCH/packages" \
+            -packageCachePath "$SCRATCH/cache" CODE_SIGNING_ALLOWED=NO build
+      - name: Remove this job's workspace
+        if: always()
+        continue-on-error: true
+        run: |
+          if [[ ! -L .spatial-rig-ci && "${SCRATCH:-}" == "$GITHUB_WORKSPACE/.spatial-rig-ci/$SCOPE" ]]; then
+            rm -rf -- "$SCRATCH" || true
+          fi

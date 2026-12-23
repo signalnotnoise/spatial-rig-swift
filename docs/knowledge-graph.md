@@ -1,0 +1,33 @@
+# SpatialRig knowledge graph
+
+Human index for [the JSON graph](knowledge-graph.json), modelled on Camino.
+Update both files, module ownership, the tree map and affected wiki in the
+same commit. Update the plan for decisions or milestone changes.
+
+## Shape
+
+Arrows point to dependencies. The docs node owns repository tooling and CI.
+
+```mermaid
+flowchart LR
+  tests[SpatialRigTests] --> spatial-rig[SpatialRig]
+  docs[Documentation and CI]
+```
+
+## Where to find things
+
+| Task | Start here |
+| --- | --- |
+| Inspect the baseline and product | [Manifest](../Package.swift) and [decisions](PLAN.md#decision-log) |
+| Trace data flow | [Architecture](wiki/01-Architecture.md) |
+| Check JSON or coordinate conventions | [Compatibility](CODING-STANDARDS.md#compatibility) |
+| Diagnose a rejected pose | [Scene.apply](../Sources/SpatialRig/Scene.swift) and [rigs](wiki/02-Rigs.md) |
+| Inspect skipped handoffs | [AnimationPlayer.seek](../Sources/SpatialRig/AnimationPlayer.swift) and [playback](wiki/03-Playback.md) |
+| Reproduce a failure | [SceneTests](../Tests/SpatialRigTests/SceneTests.swift) and [CI](wiki/04-Build-and-CI.md) |
+| Find any tracked path | [File structure](FILE-STRUCTURE.md) |
+
+## M0 changes
+
+- **spatial-rig** groups the existing math, scene and player APIs by primary type.
+- **tests** preserves the six XCTest cases and three bundled fixtures.
+- **docs** adds the Studio matrix, agent skill, router, plan, standards, wiki and graph verifier.

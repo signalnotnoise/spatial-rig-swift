@@ -1,0 +1,93 @@
+{
+  "metadata": {
+    "repo": "signalnotnoise/spatial-rig-swift",
+    "platforms": [
+      "macOS 27",
+      "iOS 27",
+      "visionOS 27"
+    ],
+    "swift_tools_version": "6.4",
+    "generated_at": "2026-12-23",
+    "notes": [
+      "M0 preserves the existing library and tests and introduces the Studio matrix.",
+      "The 27 baseline uses Swift 6 mode, preserving the original concurrency settings."
+    ]
+  },
+  "nodes": [
+    {
+      "id": "spatial-rig",
+      "title": "SpatialRig",
+      "dependsOn": [],
+      "usedBy": [
+        "tests"
+      ],
+      "entryPoints": [
+        "Sources/SpatialRig/Scene.swift",
+        "Sources/SpatialRig/AnimationPlayer.swift"
+      ],
+      "modules": [
+        "Sources/SpatialRig/AnimationClip.swift",
+        "Sources/SpatialRig/AnimationPlayer.swift",
+        "Sources/SpatialRig/JointAxis.swift",
+        "Sources/SpatialRig/JointComponent.swift",
+        "Sources/SpatialRig/Pose.swift",
+        "Sources/SpatialRig/RigDefinition.swift",
+        "Sources/SpatialRig/RigError.swift",
+        "Sources/SpatialRig/Scene.swift",
+        "Sources/SpatialRig/Transform.swift"
+      ],
+      "milestone": "M0 implemented, unreleased"
+    },
+    {
+      "id": "tests",
+      "title": "SpatialRigTests",
+      "dependsOn": [
+        "spatial-rig"
+      ],
+      "usedBy": [],
+      "entryPoints": [
+        "Tests/SpatialRigTests/SceneTests.swift"
+      ],
+      "modules": [
+        "Tests/SpatialRigTests/Fixtures/Arm.json",
+        "Tests/SpatialRigTests/Fixtures/Swing.json",
+        "Tests/SpatialRigTests/Fixtures/Turret.json",
+        "Tests/SpatialRigTests/SceneTests.swift"
+      ],
+      "milestone": "M0 six XCTest cases with three fixtures",
+      "smokeTest": "swift test"
+    },
+    {
+      "id": "docs",
+      "title": "Documentation, manifest and CI",
+      "dependsOn": [],
+      "usedBy": [],
+      "entryPoints": [
+        "AGENTS.md",
+        "Package.swift",
+        ".github/workflows/ci.yml"
+      ],
+      "modules": [
+        ".agents/skills/swift-docs-setup/SKILL.md",
+        ".github/workflows/ci.yml",
+        ".gitignore",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "Package.swift",
+        "README.md",
+        "docs/CODING-STANDARDS.md",
+        "docs/FILE-STRUCTURE.md",
+        "docs/PLAN.md",
+        "docs/knowledge-graph.json",
+        "docs/knowledge-graph.md",
+        "docs/wiki/01-Architecture.md",
+        "docs/wiki/02-Rigs.md",
+        "docs/wiki/03-Playback.md",
+        "docs/wiki/04-Build-and-CI.md",
+        "scripts/verify-kg.py"
+      ],
+      "milestone": "M0 setup in review, Studio verification required",
+      "smokeTest": "/usr/bin/python3 scripts/verify-kg.py"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "nodes": [
+    {
+      "id": "barrel",
+      "parent": "trunnion",
+      "joint": {
+        "pivot": [
+          0,
+          0,
+          0
+        ],
+        "axes": [
+          {
+            "motion": "translation",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "min": -0.5,
+            "max": 0
+          }
+        ]
+      },
+      "asset": "barrel"
+    },
+    {
+      "id": "base",
+      "asset": "base"
+    },
+    {
+      "id": "yaw",
+      "parent": "base",
+      "rest": {
+        "translation": [
+          0,
+          0,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": 1
+      },
+      "joint": {
+        "pivot": [
+          0,
+          0,
+          0
+        ],
+        "axes": [
+          {
+            "motion": "rotation",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "min": -3.15,
+            "max": 3.15
+          }
+        ]
+      },
+      "asset": "housing"
+    },
+    {
+      "id": "trunnion",
+      "parent": "yaw",
+      "rest": {
+        "translation": [
+          0,
+          0,
+          0.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": 1
+      },
+      "joint": {
+        "pivot": [
+          0,
+          0,
+          0
+        ],
+        "axes": [
+          {
+            "motion": "rotation",
+            "axis": [
+              0,
+              1,
+              0
+            ],
+            "min": -1,
+            "max": 1
+          }
+        ]
+      },
+      "asset": "cradle"
+    }
+  ]
+}

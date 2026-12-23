@@ -1,0 +1,1 @@
+Follow [AGENTS.md](AGENTS.md) and [the coding standards](docs/CODING-STANDARDS.md). Run `swift build` and `swift test` or cite CI, and update the file map, graph pair and affected wiki pages in the same change.

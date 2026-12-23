@@ -1,0 +1,145 @@
+{
+  "nodes": [
+    {
+      "id": "shell",
+      "asset": "shoulder"
+    },
+    {
+      "id": "upper",
+      "parent": "shell",
+      "rest": {
+        "translation": [
+          0,
+          0,
+          -0.2772
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": 1
+      },
+      "joint": {
+        "pivot": [
+          0,
+          0,
+          0
+        ],
+        "axes": [
+          {
+            "motion": "rotation",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "min": -1.58,
+            "max": 1.58
+          }
+        ]
+      },
+      "asset": "upperArm"
+    },
+    {
+      "id": "elbow",
+      "parent": "upper",
+      "rest": {
+        "translation": [
+          0,
+          0,
+          -1.0004
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": 1
+      },
+      "joint": {
+        "pivot": [
+          0,
+          0,
+          0
+        ],
+        "axes": [
+          {
+            "motion": "rotation",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "min": 0,
+            "max": 2.1
+          }
+        ]
+      },
+      "asset": "forearm"
+    },
+    {
+      "id": "wrist",
+      "parent": "elbow",
+      "rest": {
+        "translation": [
+          0,
+          0,
+          -0.8374
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": 1
+      },
+      "joint": {
+        "pivot": [
+          0,
+          0,
+          0
+        ],
+        "axes": [
+          {
+            "motion": "rotation",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "min": -1.58,
+            "max": 1.58
+          }
+        ]
+      },
+      "asset": "hand"
+    },
+    {
+      "id": "palm",
+      "parent": "wrist",
+      "rest": {
+        "translation": [
+          0,
+          0,
+          -0.27
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": 1
+      },
+      "socket": "grip"
+    },
+    {
+      "id": "blade",
+      "asset": "sword"
+    }
+  ]
+}
