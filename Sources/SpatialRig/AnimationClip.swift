@@ -29,7 +29,8 @@ public struct AnimationClip: Codable, Sendable {
         // Reject a distant pickup or a discontinuous rotation/scale at contact.
         guard let after = scene.world[node],
           simd_distance(before.translation, after.translation) <= 0.0001,
-          abs(simd_dot(before.rotation, after.rotation)) >= 0.999999,
+          // Valid rotations can be near unit length. Compare orientation modulo sign.
+          abs(simd_dot(simd_normalize(before.rotation), simd_normalize(after.rotation))) >= 0.999999,
           abs(before.scale / after.scale - 1) <= 0.0001
         else { throw RigError.invalidAttachment(node) }
       case .detach:

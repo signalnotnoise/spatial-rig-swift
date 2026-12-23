@@ -36,7 +36,7 @@
         "Sources/SpatialRig/Scene.swift",
         "Sources/SpatialRig/Transform.swift"
       ],
-      "milestone": "M0 implemented, unreleased"
+      "milestone": "M0 implemented, unreleased. Pickup compares normalized orientations."
     },
     {
       "id": "tests",

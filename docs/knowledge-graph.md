@@ -29,6 +29,7 @@ flowchart LR
 ## M0 changes
 
 - **spatial-rig** groups the existing math, scene and player APIs by primary type.
+  [Pickup validation](../Sources/SpatialRig/AnimationClip.swift) now compares normalized rotations.
 - **tests** preserves the six XCTest cases and three bundled fixtures.
 - **docs** adds [shared platform checks](../.github/scripts/check-platform.sh)
   for hosted Xcode 27 and opt-in Studio CI alongside the router, wiki and graph verifier.

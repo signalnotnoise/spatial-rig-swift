@@ -4,6 +4,9 @@
 strictly increasing finite key times from zero to a positive duration. Each
 pose must name the same joints. A probe scene checks coordinates and processes
 each event after its key pose. Attach requires contact with the target offset.
+Pickup compares the absolute dot product of normalized rotations against
+0.999999. This preserves sign equivalence and prevents near-unit lengths from
+changing the angular tolerance. Stored rotations remain unchanged.
 Detach accepts neither socket nor offset.
 
 Play enables advances. Pause ignores valid advances. Seek applies immediately,

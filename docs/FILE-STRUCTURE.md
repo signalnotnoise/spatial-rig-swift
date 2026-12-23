@@ -27,7 +27,7 @@ CLAUDE.md                     Pointer to the router
 Package.swift                 Products, targets, deployment and language
 README.md                     Usage and contracts
 Sources/SpatialRig/
-  AnimationClip.swift         Keys and attachment events
+  AnimationClip.swift         Keys, handoffs and pickup orientation checks
   AnimationPlayer.swift       Validation, sampling and topology snapshots
   JointAxis.swift             Motion, axis and limits
   JointComponent.swift        Pivot and ordered axis composition
