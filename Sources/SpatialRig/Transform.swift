@@ -16,7 +16,8 @@ public struct Transform: Codable, Sendable, Equatable {
     self.scale = scale
   }
 
-  var quaternion: simd_quatf { simd_quatf(vector: rotation) }
+  // Validation allows rounding error. A non-unit quaternion can distort lengths.
+  var quaternion: simd_quatf { simd_quatf(vector: rotation).normalized }
 
   var valid: Bool {
     simd_length_squared(translation).isFinite && abs(simd_length_squared(rotation) - 1) < 0.0001

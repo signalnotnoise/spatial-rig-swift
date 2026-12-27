@@ -7,7 +7,10 @@ nodes after traversal indicate a cycle. Only topology changes rebuild this order
 
 A joint has one to three unit axes with finite limits that include zero. Apply
 coordinates in declared order around the rest-local pivot. Rotations use radians,
-translations use local lengths. Uniform scale avoids shear. A pose replaces all
+translations use local lengths. Uniform scale avoids shear.
+Validation allows a squared-length error below 0.0001 for quaternions and axes.
+Evaluation normalizes both so rounding in stored data cannot introduce extra
+scale or change joint travel. The original definition retains its input values. A pose replaces all
 coordinates. Use `setJoint` to preserve the others. Scene publishes pose and world
 only after every resolved transform passes validation.
 

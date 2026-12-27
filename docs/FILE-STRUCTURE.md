@@ -30,12 +30,12 @@ Sources/SpatialRig/
   AnimationClip.swift         Keys, handoffs and pickup orientation checks
   AnimationPlayer.swift       Validation, sampling and topology snapshots
   JointAxis.swift             Motion, axis and limits
-  JointComponent.swift        Pivot and ordered axis composition
+  JointComponent.swift        Pivot and normalized axis composition
   Pose.swift                  Coordinates by joint ID
   RigDefinition.swift         Rest hierarchy and node records
   RigError.swift              Domain errors
   Scene.swift                 Forest, world evaluation and socket edits
-  Transform.swift             Uniform scale, rotation and translation
+  Transform.swift             Uniform scale, normalized rotation and translation
 Tests/SpatialRigTests/
   SceneTests.swift            Six deterministic XCTest cases
   Fixtures/

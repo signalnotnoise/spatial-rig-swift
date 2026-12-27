@@ -17,12 +17,13 @@ public struct JointComponent: Codable, Sendable {
     var delta = Transform(translation: pivot)
     for (axis, value) in zip(axes, coordinates) {
       guard (axis.min...axis.max).contains(value) else { throw RigError.invalidPose(id) }
+      let direction = simd_normalize(axis.axis)
       switch axis.motion {
       case .rotation:
         delta = delta.composed(
-          with: Transform(rotation: simd_quatf(angle: value, axis: axis.axis).vector))
+          with: Transform(rotation: simd_quatf(angle: value, axis: direction).vector))
       case .translation:
-        delta = delta.composed(with: Transform(translation: axis.axis * value))
+        delta = delta.composed(with: Transform(translation: direction * value))
       }
     }
     return delta.composed(with: Transform(translation: -pivot))
