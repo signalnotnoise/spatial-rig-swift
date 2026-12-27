@@ -7,7 +7,7 @@
       "visionOS 27"
     ],
     "swift_tools_version": "6.4",
-    "generated_at": "2026-12-23",
+    "generated_at": "2026-12-27",
     "notes": [
       "M0 preserves the library and tests. Hosted Xcode 27 checks run by default, with an optional Studio matrix.",
       "The 27 baseline uses Swift 6 mode, preserving the original concurrency settings."
@@ -36,7 +36,7 @@
         "Sources/SpatialRig/Scene.swift",
         "Sources/SpatialRig/Transform.swift"
       ],
-      "milestone": "M0 implemented, unreleased. Transforms and pickup checks normalize rotations. Joint evaluation normalizes axes."
+      "milestone": "M0 complete, published as 0.1.0. Transforms and pickup checks normalize rotations. Joint evaluation normalizes axes."
     },
     {
       "id": "tests",
@@ -87,7 +87,7 @@
         "docs/wiki/04-Build-and-CI.md",
         "scripts/verify-kg.py"
       ],
-      "milestone": "M0 setup in review, hosted CI required and Studio opt-in",
+      "milestone": "M0 complete, public package installation verified for 0.1.0",
       "smokeTest": "/usr/bin/python3 scripts/verify-kg.py"
     }
   ]

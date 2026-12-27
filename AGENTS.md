@@ -2,10 +2,10 @@ This is the SpatialRig router. Read the linked docs before broad searches. The l
 
 ## Identity and scope
 
-Private `signalnotnoise/spatial-rig-swift` ships one SwiftPM library product. The graph is
+Public `signalnotnoise/spatial-rig-swift` ships one SwiftPM library product. The graph is
 `SpatialRig (library) ← SpatialRigTests (XCTest)`. The [manifest](Package.swift)
 sets macOS 27, iOS 27 and visionOS 27 with tools 6.4 and Swift 6 mode.
-M0 is unreleased. Rig evaluation, sockets and clip playback are implemented.
+The first public tag is `0.1.0`. Rig evaluation, sockets and clip playback are implemented.
 
 Keep all scene state in caller-owned memory. No network or model calls, telemetry,
 storage, asset loading, rendering, app shell, skinning, physics, inverse kinematics,

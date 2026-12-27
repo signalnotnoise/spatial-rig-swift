@@ -12,12 +12,12 @@ grasp detection or background playback. Asset strings never trigger work.
 
 ## Milestones
 
-- **M0 · repository setup, in review.** The existing library and six deterministic
-  XCTest cases are implemented. Exit requires the verified graph, reviewed PR,
-  passing hosted SwiftPM tests and both generic destination builds.
-  A disabled Studio lane does not block M0.
-- **First public release · unscheduled.** Review visibility, API and fixture
-  compatibility before tagging. No feature expansion has been approved.
+- **M0 · complete.** [PR #1](https://github.com/signalnotnoise/spatial-rig-swift/pull/1)
+  merged at `535d210`. [Hosted CI](https://github.com/signalnotnoise/spatial-rig-swift/actions/runs/52104858444)
+  verified the graph, ran the macOS suite and built for iOS and visionOS.
+- **0.1.0 · public tag.** A clean SwiftPM consumer resolved the tagged library
+  and ran the README example with the arm and swing fixtures. The Swift
+  Package Index submission is tracked in [PackageList #17064](https://github.com/SwiftPackageIndex/PackageList/issues/17064).
 
 ## Decision log
 
@@ -30,4 +30,4 @@ grasp detection or background playback. Asset strings never trigger work.
   jobs queued with no registered runner. Use hosted `xcode-27` for the package
   baseline and reserve the isolated Studio matrix for explicit opt-in after
   runner registration and environment protection.
-- **D5 · open** Reconsider visibility at the first public release.
+- **D5** Made the repository public on 2026-12-27 and tagged the reviewed M0 commit as `0.1.0`.

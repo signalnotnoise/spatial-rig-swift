@@ -4,7 +4,7 @@ A Swift 6 library for articulated rigid objects on Apple platforms. The only lib
 
 ## Build and test
 
-**M0, unreleased.** The `SpatialRig` library already evaluates poses, attaches and releases props, and plays keyed clips. It supports macOS, iOS and visionOS. [Package.swift](Package.swift) declares the deployment minimums and toolchain.
+[SpatialRig 0.1.0](https://github.com/signalnotnoise/spatial-rig-swift/tree/0.1.0) evaluates poses, attaches and releases props, and plays keyed clips. It supports macOS, iOS and visionOS. [Package.swift](Package.swift) declares the deployment minimums and toolchain.
 
 ```sh
 swift build
@@ -15,9 +15,15 @@ The six XCTest cases run on macOS. See [build and CI](docs/wiki/04-Build-and-CI.
 
 ## Use from another Swift package
 
-Add `.package(path: "../spatial-rig-swift")` to the package dependencies and `.product(name: "SpatialRig", package: "spatial-rig-swift")` to the consuming target. Adjust the path to the checkout.
+In your SwiftPM manifest, add this entry to the package’s `dependencies` array.
 
-The example takes the arm and swing JSON paths as command-line arguments.
+```swift
+.package(url: "https://github.com/signalnotnoise/spatial-rig-swift.git", exact: "0.1.0")
+```
+
+Add `.product(name: "SpatialRig", package: "spatial-rig-swift")` to the consuming target’s dependencies. For local development, replace the URL dependency with `.package(path: "../spatial-rig-swift")` and adjust the checkout path.
+
+The executable example takes the paths to [Arm.json](Tests/SpatialRigTests/Fixtures/Arm.json) and [Swing.json](Tests/SpatialRigTests/Fixtures/Swing.json), in that order. It prints the five asset IDs and their world matrices at 0.75 seconds.
 
 ```swift
 import Foundation

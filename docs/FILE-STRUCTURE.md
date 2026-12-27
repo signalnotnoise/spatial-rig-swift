@@ -6,7 +6,7 @@ for file and symbol lookups.
 
 | Boundary | Owns | Versioning |
 | --- | --- | --- |
-| Private GitHub repository | Package, tests, fixtures, docs and workflow | Git commits and PRs |
+| Public GitHub repository | Package, tests, fixtures, docs and workflow | Git commits and PRs |
 | Local checkout | Ignored .build/, .swiftpm/, DerivedData and IDE state | Disposable SwiftPM and Xcode outputs |
 | Studio job | Ignored .spatial-rig-ci/ checkout, caches and temporary output | Run ID, attempt and platform, cleaned at exit |
 | Host or user | Geometry, serialized inputs, live scene and clock | Host controls storage and lifetime |

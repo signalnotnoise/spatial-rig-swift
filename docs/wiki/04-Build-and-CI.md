@@ -26,6 +26,16 @@ Each platform has independent per-ref cancellation. The checkout, caches and
 builds live under `.spatial-rig-ci/<run>-<attempt>-<platform>/` with best-effort
 cleanup on exit. A skipped Studio job gives no Studio test evidence.
 
+## Verifying the public package
+
+Run `swift package dump-package` from the root to check the manifest. In a separate
+SwiftPM executable, use the [README dependency and example](../../README.md#use-from-another-swift-package)
+with the arm and swing fixtures. Expect shoulder, upperArm, forearm, hand and sword
+in fixture order. This consumer check needs network access to resolve the tag.
+It is separate from the deterministic test suite.
+
+Build the local API reference with `xcodebuild docbuild -scheme SpatialRig -destination 'platform=macOS'`.
+
 ## Coverage
 
 macOS prints the toolchain, builds and runs six XCTest cases. They cover the

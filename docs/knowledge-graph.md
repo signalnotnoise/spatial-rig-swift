@@ -26,6 +26,11 @@ flowchart LR
 | Reproduce a failure | [SceneTests](../Tests/SpatialRigTests/SceneTests.swift) and [CI](wiki/04-Build-and-CI.md) |
 | Find any tracked path | [File structure](FILE-STRUCTURE.md) |
 
+## Public release
+
+[Installation and usage](../README.md#use-from-another-swift-package) cover tag
+`0.1.0`. [The plan](PLAN.md#milestones) records the consumer check and index submission.
+
 ## M0 changes
 
 - **spatial-rig** groups the existing math, scene and player APIs by primary type.
