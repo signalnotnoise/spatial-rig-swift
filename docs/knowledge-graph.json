@@ -74,6 +74,7 @@
         ".gitignore",
         "AGENTS.md",
         "CLAUDE.md",
+        "LICENSE",
         "Package.swift",
         "README.md",
         "docs/CODING-STANDARDS.md",

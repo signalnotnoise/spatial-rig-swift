@@ -19,6 +19,7 @@ flowchart LR
 | Task | Start here |
 | --- | --- |
 | Inspect the baseline and product | [Manifest](../Package.swift) and [decisions](PLAN.md#decision-log) |
+| Check redistribution terms | [MIT license](../LICENSE) and [D6](PLAN.md#decision-log) |
 | Trace data flow | [Architecture](wiki/01-Architecture.md) |
 | Check JSON or coordinate conventions | [Compatibility](CODING-STANDARDS.md#compatibility) |
 | Diagnose a rejected pose | [Scene.apply](../Sources/SpatialRig/Scene.swift) and [rigs](wiki/02-Rigs.md) |

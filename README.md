@@ -69,3 +69,7 @@ Run `swift test` from this directory. The suite checks the swing across three se
 An optional `attachment` on a key changes the parent after that key's pose is applied. An attach event such as `{"action":"attach","node":"tool","socket":"grip","offset":{"translation":[0,0.982,0],"rotation":[0,0,0,1],"scale":1}}` requires the free prop to match the socket plus offset. Omit offset for identity. Release with `{"action":"detach","node":"tool"}`. The prop keeps its world transform at the release key.
 
 The player validates handoffs when constructed, stores a scene snapshot at each change and samples the most recent stage even after a seek. Event clips own topology during playback. Rebuild the player after manual hierarchy changes. A loop returns to the original scene at time zero, so author matching endpoints for seamless motion. These are explicit constraints, without automatic contact sensing or gravity.
+
+## License
+
+SpatialRig is available under the [MIT License](LICENSE).

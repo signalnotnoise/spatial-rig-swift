@@ -17,7 +17,8 @@ grasp detection or background playback. Asset strings never trigger work.
   verified the graph, ran the macOS suite and built for iOS and visionOS.
 - **0.1.0 · public tag.** A clean SwiftPM consumer resolved the tagged library
   and ran the README example with the arm and swing fixtures. The Swift
-  Package Index submission is tracked in [PackageList #17064](https://github.com/SwiftPackageIndex/PackageList/issues/17064).
+  Package Index [submission](https://github.com/SwiftPackageIndex/PackageList/issues/17064)
+  passed initial validation and generated [PackageList PR #17065](https://github.com/SwiftPackageIndex/PackageList/pull/17065).
 
 ## Decision log
 
@@ -31,3 +32,4 @@ grasp detection or background playback. Asset strings never trigger work.
   baseline and reserve the isolated Studio matrix for explicit opt-in after
   runner registration and environment protection.
 - **D5** Made the repository public on 2026-12-27 and tagged the reviewed M0 commit as `0.1.0`.
+- **D6** Adopt the [MIT license](../LICENSE) for SpatialRig. The original `0.1.0` tag predates the license file.

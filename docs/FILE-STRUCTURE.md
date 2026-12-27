@@ -24,6 +24,7 @@ for file and symbol lookups.
 .gitignore                    Local build and IDE exclusions
 AGENTS.md                     Repository router
 CLAUDE.md                     Pointer to the router
+LICENSE                       MIT license and copyright notice
 Package.swift                 Products, targets, deployment and language
 README.md                     Usage and contracts
 Sources/SpatialRig/

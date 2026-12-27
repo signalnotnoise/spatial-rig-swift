@@ -36,6 +36,9 @@ It is separate from the deterministic test suite.
 
 Build the local API reference with `xcodebuild docbuild -scheme SpatialRig -destination 'platform=macOS'`.
 
+The `0.1.0` tag predates the [MIT license file](../../LICENSE). For subsequent
+releases, verify the tagged tree includes the notice with `git show <tag>:LICENSE`.
+
 ## Coverage
 
 macOS prints the toolchain, builds and runs six XCTest cases. They cover the
