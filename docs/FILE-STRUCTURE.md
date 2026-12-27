@@ -26,7 +26,7 @@ AGENTS.md                     Repository router
 CLAUDE.md                     Pointer to the router
 LICENSE                       MIT license and copyright notice
 Package.swift                 Products, targets, deployment and language
-README.md                     Usage and contracts
+README.md                     Installation, usage, contracts and license
 Sources/SpatialRig/
   AnimationClip.swift         Keys, handoffs and pickup orientation checks
   AnimationPlayer.swift       Validation, sampling and topology snapshots

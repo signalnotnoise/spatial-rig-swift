@@ -36,7 +36,7 @@
         "Sources/SpatialRig/Scene.swift",
         "Sources/SpatialRig/Transform.swift"
       ],
-      "milestone": "M0 complete, published as 0.1.0. Transforms and pickup checks normalize rotations. Joint evaluation normalizes axes."
+      "milestone": "M0 complete, MIT license included in 0.1.1. Transforms and pickup checks normalize rotations. Joint evaluation normalizes axes."
     },
     {
       "id": "tests",
@@ -88,7 +88,7 @@
         "docs/wiki/04-Build-and-CI.md",
         "scripts/verify-kg.py"
       ],
-      "milestone": "M0 complete, public package installation verified for 0.1.0",
+      "milestone": "M0 complete, public package installation and license verified for 0.1.1",
       "smokeTest": "/usr/bin/python3 scripts/verify-kg.py"
     }
   ]

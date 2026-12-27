@@ -19,6 +19,9 @@ grasp detection or background playback. Asset strings never trigger work.
   and ran the README example with the arm and swing fixtures. The Swift
   Package Index [submission](https://github.com/SwiftPackageIndex/PackageList/issues/17064)
   passed initial validation and generated [PackageList PR #17065](https://github.com/SwiftPackageIndex/PackageList/pull/17065).
+- **0.1.1 · MIT license.** A clean consumer fetched the tagged package,
+  verified the license against the repository copy and reproduced all five
+  asset IDs from the README example.
 
 ## Decision log
 

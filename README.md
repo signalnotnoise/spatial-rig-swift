@@ -4,7 +4,7 @@ A Swift 6 library for articulated rigid objects on Apple platforms. The only lib
 
 ## Build and test
 
-[SpatialRig 0.1.0](https://github.com/signalnotnoise/spatial-rig-swift/tree/0.1.0) evaluates poses, attaches and releases props, and plays keyed clips. It supports macOS, iOS and visionOS. [Package.swift](Package.swift) declares the deployment minimums and toolchain.
+[SpatialRig 0.1.1](https://github.com/signalnotnoise/spatial-rig-swift/tree/0.1.1) evaluates poses, attaches and releases props, and plays keyed clips. It supports macOS, iOS and visionOS. [Package.swift](Package.swift) declares the deployment minimums and toolchain.
 
 ```sh
 swift build
@@ -18,7 +18,7 @@ The six XCTest cases run on macOS. See [build and CI](docs/wiki/04-Build-and-CI.
 In your SwiftPM manifest, add this entry to the package’s `dependencies` array.
 
 ```swift
-.package(url: "https://github.com/signalnotnoise/spatial-rig-swift.git", exact: "0.1.0")
+.package(url: "https://github.com/signalnotnoise/spatial-rig-swift.git", exact: "0.1.1")
 ```
 
 Add `.product(name: "SpatialRig", package: "spatial-rig-swift")` to the consuming target’s dependencies. For local development, replace the URL dependency with `.package(path: "../spatial-rig-swift")` and adjust the checkout path.
@@ -72,4 +72,4 @@ The player validates handoffs when constructed, stores a scene snapshot at each 
 
 ## License
 
-SpatialRig is available under the [MIT License](LICENSE).
+SpatialRig 0.1.1 includes the [MIT License](LICENSE).

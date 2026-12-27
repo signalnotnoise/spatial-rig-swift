@@ -30,7 +30,7 @@ flowchart LR
 ## Public release
 
 [Installation and usage](../README.md#use-from-another-swift-package) cover tag
-`0.1.0`. [The plan](PLAN.md#milestones) records the consumer check and index submission.
+`0.1.1`, the first tag with the MIT license. [The plan](PLAN.md#milestones) records the consumer check and index submission.
 
 ## M0 changes
 
